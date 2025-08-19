@@ -45,8 +45,8 @@ CUSTOM_CARLA_COLORS = {
 }
 
 
-# this is my path way to start the Carla, the code can start the carla when needed
-carla_path = r"C:\Users\abc\OneDrive\桌面\CARLA_0.9.15\WindowsNoEditor\CarlaUE4.exe"
+# this is different path way depended on different storage position, to start the Carla, the code can start the carla when needed
+carla_path = r"C:\\CARLA_0.9.15\WindowsNoEditor\CarlaUE4.exe"
 carla_process = subprocess.Popen(carla_path, shell=True)
 json_folder = "json_files"
 
@@ -58,7 +58,7 @@ os.makedirs(segmentation_dir, exist_ok=True)
     Delete directory safely, with retry on PermissionError.
     If still not removable, rename and attempt again.
     
-    安全删除目录：如遇权限错误则重试；若仍失败，尝试重命名后删除。
+    Safe deletion of directory: If there is a permission error, retry; if it still fails, try renaming and then deleting.
 """
 def safe_rmtree(path, retries=5):
     for i in range(retries):
@@ -128,7 +128,7 @@ camera = world.spawn_actor(camera_bp, camera_init_trans, attach_to=vehicle)
 
 # Check if the RGB camera was spawned successfully
 if camera is None:
-    print("摄像头未成功生成")
+    print("camera do not generate successfully")
     vehicle.destroy()
     exit()
 
