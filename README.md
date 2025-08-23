@@ -67,6 +67,7 @@ For each 2D bounding box projected from 3D coordinates, we verified its pixel co
 To reduce redundant bounding boxes caused by closely positioned vehicles, we implemented a merging strategy based on the intersection area ratio. Specifically, if the intersection between two bounding boxes covers at least 80% of one box’s area, we consider one box nested inside the other and remove the nested box to merge them into a single bounding box.
 
 This approach filters out highly overlapping boxes, improving annotation quality by avoiding duplicate detections of the same or adjacent vehicles.
+
 ![Sample_code1](image/2.png)
 
 ### **Checking the partial bounding box**
