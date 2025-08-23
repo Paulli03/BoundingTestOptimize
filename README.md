@@ -67,12 +67,14 @@ For each 2D bounding box projected from 3D coordinates, we verified its pixel co
 To reduce redundant bounding boxes caused by closely positioned vehicles, we implemented a merging strategy based on the intersection area ratio. Specifically, if the intersection between two bounding boxes covers at least 80% of one box’s area, we consider one box nested inside the other and remove the nested box to merge them into a single bounding box.
 
 This approach filters out highly overlapping boxes, improving annotation quality by avoiding duplicate detections of the same or adjacent vehicles.
+![Sample_code1](image/2.png)
 
 **Checking the partial bounding box**
 
 To ensure the quality and completeness of bounding boxes, especially for vehicles partially visible at the image edges, we applied a multi-step validation and filtering process. First, bounding boxes with invalid dimensions—those with zero or negative width or height—were discarded. Then, we retained bounding boxes that were at least partially inside the image frame by checking whether any part of the box overlapped with the image boundaries. Coordinates extending beyond the image limits were clipped to valid ranges to avoid negative values or values exceeding the image dimensions.
 
 Additionally, to prevent overly large bounding boxes caused by vehicles very close to the camera—which can degrade the quality and stability of the training data—we filtered out any bounding boxes covering more than 40% of the total image area. This approach balances retaining useful partially visible vehicle data while removing invalid or noisy bounding boxes, thereby improving dataset accuracy and robustness
+![sample_code2](image/3.png)
 
 **JSON Annotation and Frame Generation**
 
@@ -106,3 +108,7 @@ The evaluation results show that the bounding boxes generated in CARLA achieved 
 **limitation**：
 
 A key limitation occurs when a car is partially visible and very close to the camera — it may cover a large area of the screen. In such cases, the bounding box can exceed 40% of the image, and will therefore be skipped. Meanwhile, a smaller car hidden behind this large one may get detected, which leads to inaccurate training data.
+
+
+![limit](image/4.png)
+
