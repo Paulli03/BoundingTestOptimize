@@ -1,4 +1,4 @@
-*Synthetic Object Detection from CARLA: Dataset Generation & YOLO Benchmark*
+#**Synthetic Object Detection from CARLA: Dataset Generation & YOLO Benchmark**
 
 The main process of my work is: CARLA → Data generation → YOLOv10 detection →Carla Data improvement
 
