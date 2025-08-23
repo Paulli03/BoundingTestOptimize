@@ -58,6 +58,10 @@ To eliminate false detections of vehicles occluded by buildings, we leveraged CA
 
 For each 2D bounding box projected from 3D coordinates, we verified its pixel content on the segmentation map. Bounding boxes largely covered by building colors and lacking sufficient vehicle pixels were filtered out. This occlusion-aware filtering significantly improved the accuracy of vehicle annotations by excluding hidden objects.
 
+
+![sample compare](image/1.png)
+
+
 **Bounding Box Merging for Close Vehicles**
 
 To reduce redundant bounding boxes caused by closely positioned vehicles, we implemented a merging strategy based on the intersection area ratio. Specifically, if the intersection between two bounding boxes covers at least 80% of one box’s area, we consider one box nested inside the other and remove the nested box to merge them into a single bounding box.
